@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo Logic Game</title>
+    <style>
+        body {
+            font-family: 'Consolas', monospace;
+            background-color: #111;
+            color: #0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #game-container {
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #0f0;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        #console {
+            height: 220px;
+            overflow-y: auto;
+            background: black;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            background: black;
+            color: #0f0;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0f0;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #battery-bar {
+            height: 15px;
+            width: 100%;
+            background: #333;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        #battery-level {
+            height: 100%;
+            background: lime;
+            border-radius: 10px;
+            width: 100%;
+            transition: width 0.3s ease;
+        }
+
+        #game-board {
+            margin-top: 15px;
+            width: 200px;
+            height: 200px;
+            background: #222;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 2px;
+        }
+
+        .cell {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        .robot {
+            background: #0f0;
+        }
+
+        #joystick {
+            display: none;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            #joystick {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-container">
+        <h2>🤖 Robo Logic Game</h2>
+        <div id="battery-bar">
+            <div id="battery-level"></div>
+        </div>
+        <div id="console"></div>
+
+        <input id="userInput" type="text" placeholder="Type your command..." autofocus />
+        <button id="sendBtn">Send</button>
+
+        <div id="game-board"></div>
+
+        <div id="joystick">
+            <button onclick="moveRobot('up')">⬆️</button><br>
+            <button onclick="moveRobot('left')">⬅️</button>
+            <button onclick="moveRobot('down')">⬇️</button>
+            <button onclick="moveRobot('right')">➡️</button>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>
